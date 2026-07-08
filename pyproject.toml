@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "azure-openai-rag"
+version = "0.1.0"
+description = "Retrieval-augmented generation service on Azure OpenAI (GPT-4o generation, text-embedding-3-large) with an Azure AI Search retriever."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Abhishek Sawant" }]
+keywords = ["azure-openai", "rag", "azure-ai-search", "fastapi", "llm"]
+dependencies = [
+  "fastapi>=0.111",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "openai>=1.30",
+  "azure-search-documents>=11.4",
+  "azure-core>=1.30",
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27", "ruff>=0.5", "black>=24.0", "pre-commit>=3.7"]
+
+[project.urls]
+Homepage = "https://github.com/abhisheksawant52/azure-openai-rag"
+Issues = "https://github.com/abhisheksawant52/azure-openai-rag/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
